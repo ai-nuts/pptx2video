@@ -1,0 +1,60 @@
+{
+  "schema_version": "paper2video_subtitle_word_alignment.v1",
+  "word_timings": "BUNDLE/assets/audio/word_timings.json",
+  "required": true,
+  "status": "word_aligned",
+  "section_count": 1,
+  "cue_count": 3,
+  "sections": [
+    {
+      "id": "slide-256",
+      "slide_index": 1,
+      "slide_start": 0.5,
+      "audio_duration": 7.92,
+      "timing_source": "edge_word_boundary",
+      "word_count": 23,
+      "cue_count": 3,
+      "cues": [
+        {
+          "cue_index": 1,
+          "text": "Start with one clear idea.",
+          "timing_source": "edge_word_boundary",
+          "word_start": 0,
+          "word_end": 4,
+          "first_word": "Start",
+          "last_word": "idea",
+          "relative_start": 0.441,
+          "relative_end": 1.702,
+          "absolute_start": 0.941,
+          "absolute_end": 2.202
+        },
+        {
+          "cue_index": 2,
+          "text": "Reveal the next point when it is time to explain it.",
+          "timing_source": "edge_word_boundary",
+          "word_start": 5,
+          "word_end": 15,
+          "first_word": "Reveal",
+          "last_word": "it",
+          "relative_start": 2.721,
+          "relative_end": 4.925,
+          "absolute_start": 3.221,
+          "absolute_end": 5.425
+        },
+        {
+          "cue_index": 3,
+          "text": "Finish with a takeaway people can remember.",
+          "timing_source": "edge_word_boundary",
+          "word_start": 16,
+          "word_end": 22,
+          "first_word": "Finish",
+          "last_word": "remember",
+          "relative_start": 5.826,
+          "relative_end": 7.633,
+          "absolute_start": 6.326,
+          "absolute_end": 8.133
+        }
+      ]
+    }
+  ]
+}

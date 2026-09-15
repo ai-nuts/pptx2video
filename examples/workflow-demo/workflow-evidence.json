@@ -1,0 +1,225 @@
+{
+  "kind": "animated editor reconstruction with actual before/after PPTX renders",
+  "reference_usage": "The supplied screenshot informed layout only. No screenshot pixels are included.",
+  "source_renders": [
+    {
+      "version": "original",
+      "video_sha256": "b4c3862a04fdc68f7ae48fec87be81511f0452ea906ca2ff0b01cc76e48c89e5",
+      "duration_seconds": 8.766667,
+      "qa_counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 2
+      },
+      "subtitle_timing": "word_aligned",
+      "native_order": [
+        "idea-1",
+        "idea-2",
+        "idea-3"
+      ],
+      "edited_target": {
+        "handle": "idea-3",
+        "name": "Zoom In",
+        "duration": 0.35,
+        "global_start": 5.828
+      }
+    },
+    {
+      "version": "edited",
+      "video_sha256": "a80956eed15b1fe79e949b14916c0ad523969c44950b4f0589b67782e5a44d19",
+      "duration_seconds": 9.0,
+      "qa_counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 2
+      },
+      "subtitle_timing": "word_aligned",
+      "native_order": [
+        "idea-1",
+        "idea-3",
+        "idea-2"
+      ],
+      "edited_target": {
+        "handle": "idea-3",
+        "name": "Wipe In",
+        "duration": 0.3,
+        "global_start": 2.78
+      }
+    }
+  ],
+  "source_pptx_sha256": "397d2a42b725bc7acf0b8da327b62b033ba85470d403c240832d1a4ff04ea552",
+  "edited_pptx_sha256": "6de596d67a509fd79f11ff5a1b0687e5a399d9989417e65f013d5765887971d0",
+  "video": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "60.000000",
+      "size": "4795921"
+    }
+  },
+  "gif_seconds": 60.0,
+  "gif_frames": 1200,
+  "gif_width": 1280,
+  "gif_fps": 20,
+  "workflow_mp4_sha256": "cff1f257869a2c8893f16cad007a216c2e3dc4fbe681ff6c42ffb52be526cb9c",
+  "workflow_gif_sha256": "1805289af195c5584b7118798bac35695d9ddc2d15ca6eecbbfe8c54c9c8004e",
+  "timeline_seconds": {
+    "intro": [
+      0,
+      3
+    ],
+    "first_skill_invocation": [
+      3,
+      10
+    ],
+    "original_playback": [
+      10,
+      20
+    ],
+    "editing": [
+      20,
+      33.6
+    ],
+    "swap_cards": [
+      33.6,
+      35.2
+    ],
+    "reorder_and_save": [
+      35.2,
+      37
+    ],
+    "second_skill_invocation": [
+      37,
+      44
+    ],
+    "edited_playback": [
+      44,
+      54
+    ],
+    "closing": [
+      54,
+      60
+    ]
+  },
+  "skill": {
+    "name": "pptx2video",
+    "repository": "https://github.com/ai-nuts/pptx2video",
+    "invocations": [
+      "/pptx2video story.pptx",
+      "/pptx2video story-edited.pptx"
+    ],
+    "result_files": [
+      "video.mp4",
+      "video.pptx"
+    ],
+    "depiction": "Illustrated skill invocations and condensed workflow stages, backed by the verified CLI output bundles; not an agent-session recording or conversion-speed measurement."
+  },
+  "actual_native_edit": {
+    "target": "idea-3",
+    "before": "Zoom / 0.35 s",
+    "after": "Wipe from left / 0.30 s",
+    "position_swap": [
+      "idea-2",
+      "idea-3"
+    ],
+    "before_order": [
+      "idea-1",
+      "idea-2",
+      "idea-3"
+    ],
+    "after_order": [
+      "idea-1",
+      "idea-3",
+      "idea-2"
+    ]
+  },
+  "pptx_background": "#F8FAF9",
+  "editor_edit_speedup": 1.4705882352941178,
+  "outer_stage_background": [
+    "#F8F0E3",
+    "#EEE1CE"
+  ],
+  "window_style": "neutral white/light-gray chrome, rounded corners, fine borders, and layered soft shadows on both windows",
+  "transitions": {
+    "kind": "continuous shared-window interpolation with quintic easing",
+    "first_expand": [
+      2.2,
+      3.4
+    ],
+    "first_collapse": [
+      9.0,
+      10.0
+    ],
+    "second_expand": [
+      36.6,
+      37.6
+    ],
+    "second_collapse": [
+      43.0,
+      44.0
+    ],
+    "persistent_elements": [
+      "PowerPoint editor",
+      "video player",
+      "pptx2video skill node"
+    ],
+    "playback_handoff": "The actual first slide frame is placed in the player before live playback begins.",
+    "source_leading_padding_trimmed_frames": 16,
+    "source_leading_padding_trimmed_seconds": 0.5333333333333333
+  },
+  "presentation": "PowerPoint-style editor reconstructed in code on the left; actual source-video playback on the right. Editing actions are an illustrated sequence, not a screen recording or a conversion-speed measurement.",
+  "transition_frame_checks": [
+    {
+      "old_cut_time": 3,
+      "old_frame_change": 17.468,
+      "new_frame_change": 4.403,
+      "reduced": true
+    },
+    {
+      "old_cut_time": 10,
+      "old_frame_change": 37.227,
+      "new_frame_change": 0.306,
+      "reduced": true
+    },
+    {
+      "old_cut_time": 37,
+      "old_frame_change": 17.863,
+      "new_frame_change": 5.963,
+      "reduced": true
+    },
+    {
+      "old_cut_time": 44,
+      "old_frame_change": 38.357,
+      "new_frame_change": 0.3,
+      "reduced": true
+    }
+  ],
+  "playback_pixel_checks": [
+    {
+      "source": "original",
+      "pixel_error": 1.162,
+      "audio_video_trim_seconds": 0.5333333333333333,
+      "first_spoken_word_source_time": 0.941,
+      "passed": true
+    },
+    {
+      "source": "edited",
+      "pixel_error": 1.14,
+      "audio_video_trim_seconds": 0.5333333333333333,
+      "first_spoken_word_source_time": 0.941,
+      "passed": true
+    }
+  ],
+  "gif_encoding": "full-frame palette, no dithering; 20 fps for web playback"
+}

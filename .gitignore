@@ -7,3 +7,11 @@ build/
 dist/
 *.egg-info/
 .venv/
+
+# Demo media lives in ai-nuts/Storage; keep generated renders local.
+docs/assets/*.gif
+docs/assets/*.mp4
+docs/assets/*.png
+examples/workflow-demo/renders/*.mp4
+examples/workflow-demo/render-*/
+examples/workflow-demo/workflow-output/

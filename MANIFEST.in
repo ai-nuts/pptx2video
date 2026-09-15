@@ -1,1 +1,5 @@
 recursive-include skills/pptx2video *.md
+
+# Reproduction assets are available from GitHub, not needed by the runtime.
+prune docs/assets
+prune examples/workflow-demo

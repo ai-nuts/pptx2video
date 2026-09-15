@@ -1,0 +1,254 @@
+{
+  "schema_version": "paper2video_qa.v1",
+  "created_at": "2026-09-15T09:55:01Z",
+  "project_dir": "BUNDLE",
+  "inputs": {
+    "pptx": "BUNDLE/video.pptx",
+    "script_json": "BUNDLE/assets/audio/script.json",
+    "audio_dir": "BUNDLE/assets/audio",
+    "frames_dir": "BUNDLE/assets/slides/frames",
+    "visual_cues": null,
+    "cue_plan": null,
+    "anchor_contract": null,
+    "timeline": "BUNDLE/assets/meta/timeline.json",
+    "rate_plan": null,
+    "mp4": "BUNDLE/video.mp4",
+    "raw_mp4": "BUNDLE/video_no_subtitles.mp4",
+    "subtitle_file": "BUNDLE/assets/captions/video.vtt",
+    "subtitle_timing_report": "BUNDLE/assets/meta/reports/subtitle_timing_alignment.json",
+    "animation_manifest": "BUNDLE/assets/meta/animation_manifest.json",
+    "animation_report": "BUNDLE/assets/meta/reports/animation_render_report.json",
+    "animation_order_authority": "BUNDLE/assets/meta/reports/animation_order_authority.json"
+  },
+  "options": {
+    "strict": true,
+    "fail_on_warning": true,
+    "allow_warnings": false,
+    "require_audio": true,
+    "require_mp4": true,
+    "require_visual_cues": false,
+    "require_cue_plan": false,
+    "require_subtitle_word_alignment": true,
+    "require_anchor_contract": false,
+    "require_timeline": true,
+    "require_rate_plan": false,
+    "require_subtitles": true,
+    "require_word_timings": true,
+    "require_animations": true,
+    "require_animation_order_authority": true,
+    "strict_attention": false,
+    "allow_missing_attention": true,
+    "require_pptx_anchors": false,
+    "min_cue_coverage": 0.85,
+    "min_cue_acceptance": 0.85,
+    "max_tts_rate_adjust_percent": 8.0
+  },
+  "passed": true,
+  "counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 2
+  },
+  "script": {
+    "section_count": 1,
+    "section_ids": [
+      "slide-256"
+    ]
+  },
+  "pptx": {
+    "slide_count": 1,
+    "slide_size": [
+      12191999,
+      6858000
+    ],
+    "slides": [
+      {
+        "index": 1,
+        "name": "ppt/slides/slide1.xml",
+        "box_count": 20,
+        "text_box_count": 13,
+        "image_box_count": 0,
+        "visual_metrics": {
+          "visual_count": 0,
+          "max_visual_axis_fill": 0.0,
+          "max_visual_area_ratio": 0.0,
+          "total_visual_area_ratio": 0.0,
+          "small_visual_count": 0
+        }
+      }
+    ]
+  },
+  "audio": {
+    "checked": true,
+    "files": [
+      {
+        "id": "slide-256",
+        "path": "BUNDLE/assets/audio/section-0001-4baa36e3fed1.mp3",
+        "duration": 8.16
+      }
+    ],
+    "total_duration": 8.16
+  },
+  "frames": {
+    "checked": true,
+    "frames": [
+      {
+        "index": 1,
+        "path": "BUNDLE/assets/slides/frames/slide-01.png",
+        "width": 2001,
+        "height": 1125,
+        "mean": 233.62,
+        "variance": 1344.9,
+        "foreground": {
+          "foreground_ratio": 0.37625,
+          "content_bbox": [
+            0.0525,
+            0.0782,
+            0.91,
+            0.8916
+          ],
+          "content_bbox_area_ratio": 0.81136,
+          "bottom_blank_ratio": 0.03022,
+          "edge_touch_ratio": 0.0
+        }
+      }
+    ]
+  },
+  "visual_cues": {
+    "checked": false
+  },
+  "cue_plan": {
+    "checked": false
+  },
+  "anchor_contract": {
+    "checked": false
+  },
+  "timeline": {
+    "checked": true,
+    "section_count": 1,
+    "slide_count": 1,
+    "chunk_count": 1,
+    "chunks_with_subtitles": 1,
+    "chunks_with_visual_cues": 0,
+    "missing_subtitle_chunks": 0,
+    "missing_visual_cue_chunks": 1,
+    "visual_geometry_errors": 0,
+    "bad_time_chunks": 0
+  },
+  "tts_rate_plan": {
+    "checked": false
+  },
+  "video": {
+    "checked": true,
+    "duration": 9.0,
+    "has_video": true,
+    "has_audio": true
+  },
+  "subtitles": {
+    "checked": true,
+    "raw_mp4": "BUNDLE/video_no_subtitles.mp4",
+    "final_mp4": "BUNDLE/video.mp4",
+    "subtitle_file": "BUNDLE/assets/captions/video.vtt",
+    "cue_count": 3,
+    "same_path": false,
+    "raw_duration": 8.989649,
+    "final_duration": 9.0,
+    "duration_delta": 0.01
+  },
+  "subtitle_timing": {
+    "checked": true,
+    "status": "word_aligned",
+    "section_count": 1,
+    "cue_count": 3
+  },
+  "animations": {
+    "checked": true,
+    "source_kind": "pptx",
+    "manifest_slide_count": 1,
+    "rendered_slide_count": 1,
+    "manifest_effect_count": 3,
+    "rendered_effect_count": 3,
+    "pixel_checked_effects": 3,
+    "pixel_changed_effects": 3,
+    "timing_source": "author_notes_or_animation_pane",
+    "sequence_schedule": {
+      "schedule_policy": "narrated_block_serial_v1",
+      "checked_blocks": 3,
+      "checked_effects": 3,
+      "gate_violations": 0
+    },
+    "pixel_metrics": [
+      {
+        "slide_index": 1,
+        "order": 1,
+        "locator": "idea-1",
+        "name": "Fly In",
+        "early_frame": 17,
+        "late_frame": 24,
+        "mean_abs_delta": 17.4518,
+        "changed_fraction": 0.903477,
+        "changed": true
+      },
+      {
+        "slide_index": 1,
+        "order": 2,
+        "locator": "idea-3",
+        "name": "Wipe In",
+        "early_frame": 85,
+        "late_frame": 91,
+        "mean_abs_delta": 36.6267,
+        "changed_fraction": 0.675184,
+        "changed": true
+      },
+      {
+        "slide_index": 1,
+        "order": 3,
+        "locator": "idea-2",
+        "name": "Wipe In",
+        "early_frame": 174,
+        "late_frame": 181,
+        "mean_abs_delta": 19.2846,
+        "changed_fraction": 0.677731,
+        "changed": true
+      }
+    ]
+  },
+  "animation_order_authority": {
+    "checked": true,
+    "status": "no_conflict",
+    "selected_policy": "animation-pane",
+    "selection_source": "no_conflict_default",
+    "conflict_count": 0,
+    "inversion_pair_count": 0,
+    "conflict_set_fingerprint": "424d51165edd7dcd4dcc396d2efab3b1168fe1ba1ad88fea91124cad18d4e908",
+    "conflict_fingerprint": "0c0c1fe46934575e4794446e0a24083e1aad7c4eb8fbc8f4604da8f297cc9005"
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "code": "ppt_text_overflow_risk",
+      "message": "Text likely exceeds its PPTX text box.",
+      "location": "slide 1: TextBox 9",
+      "data": {
+        "needed_height_pt": 41.8,
+        "box_height_pt": 19.4,
+        "overflow_ratio": 2.15,
+        "font_pt": 18.0,
+        "text_preview": "GIVE IT A CLEAR BEGINNING"
+      }
+    },
+    {
+      "severity": "info",
+      "code": "ppt_text_overflow_risk",
+      "message": "Text likely exceeds its PPTX text box.",
+      "location": "slide 1: TextBox 15",
+      "data": {
+        "needed_height_pt": 41.8,
+        "box_height_pt": 19.4,
+        "overflow_ratio": 2.15,
+        "font_pt": 18.0,
+        "text_preview": "REVEAL IT AT THE RIGHT TIME"
+      }
+    }
+  ]
+}

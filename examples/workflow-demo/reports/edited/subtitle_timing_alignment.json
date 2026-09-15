@@ -1,0 +1,60 @@
+{
+  "schema_version": "paper2video_subtitle_word_alignment.v1",
+  "word_timings": "BUNDLE/assets/audio/word_timings.json",
+  "required": true,
+  "status": "word_aligned",
+  "section_count": 1,
+  "cue_count": 3,
+  "sections": [
+    {
+      "id": "slide-256",
+      "slide_index": 1,
+      "slide_start": 0.5,
+      "audio_duration": 8.16,
+      "timing_source": "edge_word_boundary",
+      "word_count": 25,
+      "cue_count": 3,
+      "cues": [
+        {
+          "cue_index": 1,
+          "text": "Start with one clear idea.",
+          "timing_source": "edge_word_boundary",
+          "word_start": 0,
+          "word_end": 4,
+          "first_word": "Start",
+          "last_word": "idea",
+          "relative_start": 0.441,
+          "relative_end": 1.702,
+          "absolute_start": 0.941,
+          "absolute_end": 2.202
+        },
+        {
+          "cue_index": 2,
+          "text": "Make the takeaway something your audience can act on.",
+          "timing_source": "edge_word_boundary",
+          "word_start": 5,
+          "word_end": 13,
+          "first_word": "Make",
+          "last_word": "on",
+          "relative_start": 2.671,
+          "relative_end": 4.819,
+          "absolute_start": 3.171,
+          "absolute_end": 5.319
+        },
+        {
+          "cue_index": 3,
+          "text": "Reveal the next point when it is time to explain it.",
+          "timing_source": "edge_word_boundary",
+          "word_start": 14,
+          "word_end": 24,
+          "first_word": "Reveal",
+          "last_word": "it",
+          "relative_start": 5.673,
+          "relative_end": 7.877,
+          "absolute_start": 6.173,
+          "absolute_end": 8.377
+        }
+      ]
+    }
+  ]
+}
