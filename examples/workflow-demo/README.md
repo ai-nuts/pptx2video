@@ -46,7 +46,7 @@ The GIF and MP4 files are hosted in [ai-nuts/Storage](https://github.com/ai-nuts
 
 ## Reproduce the two renders
 
-Install the [CLI and native dependencies](../../README.md#quick-start), plus
+Install the [CLI and native dependencies](../../README.md#use-without-an-llm), plus
 Inter for the source deck's typography. Then run from this directory, using
 fresh output directories:
 
