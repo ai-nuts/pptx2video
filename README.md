@@ -135,7 +135,7 @@ Demo media lives in [ai-nuts/Storage][demo-storage], keeping clones and installs
 
 ## License
 
-[MIT](LICENSE) · Part of [ResearchStudio](https://github.com/microsoft/ResearchStudio).
+[MIT](LICENSE) · Originated from [ResearchStudio](https://github.com/microsoft/ResearchStudio).
 
 [demo-gif]: https://raw.githubusercontent.com/ai-nuts/Storage/2c4a4ed4a067817b0261d7bd52b9ae6c7edda9c7/ResearchStudio/pptx2video/2026-09-15/workflow-demo.gif
 [demo-mp4]: https://raw.githubusercontent.com/ai-nuts/Storage/2c4a4ed4a067817b0261d7bd52b9ae6c7edda9c7/ResearchStudio/pptx2video/2026-09-15/workflow-demo.mp4
