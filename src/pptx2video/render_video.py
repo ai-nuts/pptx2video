@@ -753,6 +753,15 @@ def _pdf_to_scaled_pngs(
     return frames
 
 
+class PptxAnimationLayerError(SystemExit):
+    """A failed reveal comparison, with evidence for the owning animation."""
+
+    def __init__(self, reason: str, message: str, **details: object) -> None:
+        super().__init__(f"[render_video] {message}")
+        self.reason = reason
+        self.details = details
+
+
 def _pptx_diff_layer(
     before_path: Path,
     after_path: Path,
@@ -768,9 +777,11 @@ def _pptx_diff_layer(
         before = before_source.convert("RGB")
         after = after_source.convert("RGB")
         if before.size != after.size:
-            sys.exit(
-                "[render_video] editable PPTX reveal states have mismatched dimensions "
-                f"{before.size} != {after.size}"
+            raise PptxAnimationLayerError(
+                "reveal_dimensions_mismatch",
+                "editable PPTX reveal states have mismatched dimensions "
+                f"{before.size} != {after.size}; before={before_path}; after={after_path}",
+                before_size=list(before.size), after_size=list(after.size),
             )
         before_array = np.asarray(before, dtype=np.int16)
         after_array = np.asarray(after, dtype=np.int16)
@@ -778,9 +789,14 @@ def _pptx_diff_layer(
         visible = delta >= 2.0
         ys, xs = np.nonzero(visible)
         if len(xs) == 0 or len(ys) == 0:
-            sys.exit(
-                "[render_video] editable PPTX animation target produced no visible pixel change; "
-                "check that the shape is visible and has a real entrance effect"
+            raise PptxAnimationLayerError(
+                "no_visible_pixel_change",
+                "editable PPTX animation target produced no visible pixel change; "
+                f"before={before_path}; after={after_path}",
+                max_channel_delta=float(delta.max()),
+                changed_pixels=int(np.count_nonzero(delta)),
+                visible_pixels=0,
+                visibility_threshold=2,
             )
         pad = 2
         x0 = max(0, int(xs.min()) - pad)
@@ -806,6 +822,7 @@ def render_pptx_animation_assets(
     height: int,
     libreoffice: str,
     pdftoppm: str,
+    visibility_report_path: Path | None = None,
 ) -> dict[int, AnimationSlideAssets]:
     """Render Author Notes animations from the current editable PPTX pixels.
 
@@ -816,6 +833,10 @@ def render_pptx_animation_assets(
     """
     if not animation_map:
         return {}
+    visibility_report_path = visibility_report_path or out_dir / "visibility_report.json"
+    # A caller may reuse this scratch directory. Never leave an older pass or
+    # failure report looking like evidence for the current attempt.
+    visibility_report_path.unlink(missing_ok=True)
     slide_shape_ids: list[list[str]] = []
     max_effects = 0
     for index in range(1, len(animation_map) + 1):
@@ -867,6 +888,8 @@ def render_pptx_animation_assets(
         state_frames[reveal_count] = frames
 
     assets: dict[int, AnimationSlideAssets] = {}
+    comparisons: list[dict[str, object]] = []
+    failures: list[dict[str, object]] = []
     for index in range(1, len(animation_map) + 1):
         slide = animation_map[index]
         slide_dir = out_dir / f"slide-{index:02d}"
@@ -876,11 +899,39 @@ def render_pptx_animation_assets(
         layers: list[AnimationLayer] = []
         for effect_index, effect in enumerate(slide.effects, start=1):
             layer_path = slide_dir / f"layer-{effect_index:02d}.png"
-            x, y, layer_width, layer_height = _pptx_diff_layer(
-                state_frames[effect_index - 1][index - 1],
-                state_frames[effect_index][index - 1],
-                layer_path,
-            )
+            before_path = state_frames[effect_index - 1][index - 1]
+            after_path = state_frames[effect_index][index - 1]
+            comparison: dict[str, object] = {
+                "slide_index": index,
+                "slide_id": slide.slide_id,
+                "effect_index": effect_index,
+                "effect_order": effect.order,
+                "shape_id": effect.shape_id,
+                "locator": effect.locator,
+                "effect_name": effect.name,
+                "reveal_before": effect_index - 1,
+                "reveal_after": effect_index,
+            }
+            comparisons.append(comparison)
+            try:
+                x, y, layer_width, layer_height = _pptx_diff_layer(
+                    before_path, after_path, layer_path,
+                )
+            except PptxAnimationLayerError as exc:
+                comparison.update(status="failed", reason=exc.reason, **exc.details)
+                # Keep the actual comparison images beside the persistent
+                # report, independent of the renderer's scratch directory.
+                evidence_dir = visibility_report_path.parent / "animation_visibility_frames"
+                evidence_dir.mkdir(parents=True, exist_ok=True)
+                for label, source in (("before", before_path), ("after", after_path)):
+                    evidence = evidence_dir / f"slide-{index:02d}-effect-{effect_index:02d}-{label}.png"
+                    shutil.copy2(source, evidence)
+                    comparison[f"{label}_frame"] = evidence.relative_to(
+                        visibility_report_path.parent
+                    ).as_posix()
+                failures.append(comparison)
+                continue
+            comparison.update(status="passed", bbox=[x, y, layer_width, layer_height])
             layers.append(
                 AnimationLayer(
                     effect=effect,
@@ -895,6 +946,33 @@ def render_pptx_animation_assets(
             index=index,
             base_frame=base_path,
             layers=layers,
+        )
+    visibility_report_path.parent.mkdir(parents=True, exist_ok=True)
+    visibility_report_path.write_text(
+        json.dumps({
+            "schema_version": "pptx2video_animation_visibility.v1",
+            "source_pptx": str(pptx_path),
+            "source_sha256": file_sha256(pptx_path),
+            "passed": not failures,
+            "checked_effects": len(comparisons),
+            "failed_effects": len(failures),
+            "effects": comparisons,
+        }, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    if failures:
+        details = "\n".join(
+            f"  slide {row['slide_index']} ({row['slide_id']!r}), "
+            f"shape_id={row['shape_id']}, locator={row['locator']!r}, "
+            f"effect_order={row['effect_order']} ({row['effect_name']}): {row['reason']}"
+            for row in failures
+        )
+        sys.exit(
+            f"[render_video] editable PPTX animation visibility failed for {len(failures)} "
+            f"of {len(comparisons)} effects:\n{details}\n"
+            "A zero pixel delta can mean an empty, transparent, off-slide or occluded target, "
+            "or a PPTX conversion/reveal-state problem.\n"
+            f"Visibility report and comparison frames: {visibility_report_path}"
         )
     return assets
 
@@ -3125,6 +3203,9 @@ def main() -> int:
                 height=height,
                 libreoffice=libreoffice,
                 pdftoppm=pdftoppm,
+                visibility_report_path=(
+                    project_path / "assets" / "meta" / "reports" / "animation_visibility_report.json"
+                ),
             )
         else:
             animation_assets = render_svg_animation_assets(
